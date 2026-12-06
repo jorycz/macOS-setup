@@ -50,6 +50,7 @@ Run automatically by `initialSetup.sh` after the Apple Scripts. Run manually wit
 * Magic Mouse : secondary click, smart zoom, swipe gestures, Mission Control
 * Keyboard : navigation, window tiling shortcuts, text input corrections off, Notification Center and Input Sources shortcuts, App Shortcuts (Zoom, Return to Default Size, Safari, Stickies, Notes, Photos)
 * Trackpad : tap to click, dragging without drag lock, App Exposé (three-finger swipe down)
+* Mission Control : 4 Spaces (macOS/addSpaces.js - JXA, clicks the "+" button with mouse events; adjust PLUS_X/PLUS_Y in the script if it misses)
 * Terminal : import ProCustom profile (font, close if shell exited cleanly) and set it as default
 * Safari : Remove history items manually, Favorites/Status bar, restore session, downloads, full URL, developer menu, UTF-8
 * Finder : Quick Look text selection, expanded File Info panes
@@ -63,9 +64,6 @@ Run automatically by `initialSetup.sh` after the Apple Scripts. Run manually wit
 # List of Settings - using Apple Script
 
 ## initialSetup
-
-### Dock-MissionControl
-* Add 3 Spaces if less than 3 Spaces detected
 
 ### Finder
 * Add NAS to Connect to Server (CMD + K)
