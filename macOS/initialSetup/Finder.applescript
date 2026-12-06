@@ -47,38 +47,6 @@ tell application "System Events"
 		key code 36 ### keycode Enter
 		delay 0.5
 		
-		keystroke "j" using {command down}
-		delay 0.5
-		
-		repeat with x in UI elements of window 1
-			set props to get properties of x
-			
-			if name of props = "Group By:" and role of props = "AXPopUpButton" then
-				delay 0.5
-				click x
-				delay 0.5
-				keystroke "Name"
-				delay 0.5
-				key code 36 ### keycode Enter
-			end if
-			if name of props = "Sort By:" and role of props = "AXPopUpButton" then
-				delay 0.5
-				click x
-				delay 0.5
-				keystroke "Name"
-				delay 0.5
-				key code 36 ### keycode Enter
-			end if
-			if name of props = "Use as Defaults" and role of props = "AXButton" then
-				delay 0.5
-				click x
-			end if
-		end repeat
-		
-		delay 0.5
-		tell application "Finder" to if it is running then close its front window
-		delay 0.5
-		
 		keystroke "," using {command down}
 		delay 0.5
 		

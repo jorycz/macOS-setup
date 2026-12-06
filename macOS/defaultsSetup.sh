@@ -21,12 +21,13 @@ pb_set() {
 section "Desktop"
 ###############################################################################
 for p in DesktopViewSettings DesktopViewSettings:IconViewSettings \
-         StandardViewSettings StandardViewSettings:IconViewSettings; do
+         StandardViewSettings StandardViewSettings:IconViewSettings \
+         SearchRecentsViewSettings SearchRecentsViewSettings:IconViewSettings; do
   $PB -c "Add :$p dict" "$FINDER_PLIST" 2>/dev/null
 done
 
-step "Desktop: Sort By = Date Created"
-pb_set DesktopViewSettings:IconViewSettings:arrangeBy string dateCreated
+step "Desktop: Sort By = Date Modified"
+pb_set DesktopViewSettings:IconViewSettings:arrangeBy string dateModified
 
 ###############################################################################
 section "Finder"
@@ -47,6 +48,10 @@ step "Finder View Options: Show Library folder"
 chflags nohidden "$HOME/Library"
 step "Finder View Options: Always open in icon view"
 defaults write com.apple.finder FXPreferredViewStyle -string "icnv"
+step "Finder View Options: Group By = Name"
+defaults write com.apple.finder FXPreferredGroupBy -string "Name"
+step "Finder View Options: Sort By = Name (Finder windows)"
+pb_set SearchRecentsViewSettings:IconViewSettings:arrangeBy string name
 
 step "Finder Settings > Advanced: Show all filename extensions"
 defaults write NSGlobalDomain   AppleShowAllExtensions -bool true
@@ -90,6 +95,8 @@ step "Menu bar: Sound = Always Show"
 defaults -currentHost write com.apple.controlcenter Sound -int 18
 step "Menu bar: Battery > Show Percentage"
 defaults -currentHost write com.apple.controlcenter BatteryShowPercentage -bool true
+step "Menu bar: Fast User Switching = Account Name"
+defaults write NSGlobalDomain userMenuExtraStyle -int 1
 
 ###############################################################################
 section "Energy / Battery / Lock Screen timings (sudo)"
@@ -138,6 +145,22 @@ step "App Shortcut (Stickies): Paste and Match Style = Command+V"
 defaults write com.apple.Stickies NSUserKeyEquivalents -dict-add "Paste and Match Style" '@v'
 step "App Shortcut (Notes): Paste and Match Style = Command+V"
 defaults write com.apple.Notes    NSUserKeyEquivalents -dict-add "Paste and Match Style" '@v'
+step "App Shortcut (Photos): Move 1 Photo to Shared Library = Command+S"
+defaults write com.apple.Photos NSUserKeyEquivalents -dict-add "Move 1 Photo to Shared Library" '@s'
+
+###############################################################################
+section "Keyboard > Navigation and window tiling shortcuts"
+###############################################################################
+step "Keyboard: Keyboard navigation = ON (move focus between controls)"
+defaults write NSGlobalDomain AppleKeyboardUIMode -int 2
+step "App Shortcut (all apps): Window Top Left = Option+Control+1"
+defaults write NSGlobalDomain NSUserKeyEquivalents -dict-add "Top Left" '^~1'
+step "App Shortcut (all apps): Window Top Right = Option+Control+2"
+defaults write NSGlobalDomain NSUserKeyEquivalents -dict-add "Top Right" '^~2'
+step "App Shortcut (all apps): Window Bottom Left = Option+Control+3"
+defaults write NSGlobalDomain NSUserKeyEquivalents -dict-add "Bottom Left" '^~3'
+step "App Shortcut (all apps): Window Bottom Right = Option+Control+4"
+defaults write NSGlobalDomain NSUserKeyEquivalents -dict-add "Bottom Right" '^~4'
 
 ###############################################################################
 section "Keyboard Shortcuts > Restore Defaults (Mission Control, Input Sources, ...)"
@@ -205,6 +228,12 @@ defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 163 \
 ###############################################################################
 section "Trackpad"
 ###############################################################################
+step "Trackpad: App Exposé = swipe down with three fingers"
+defaults write com.apple.dock showAppExposeGestureEnabled -bool true
+for d in com.apple.AppleMultitouchTrackpad com.apple.driver.AppleBluetoothMultitouch.trackpad; do
+  defaults write "$d" TrackpadThreeFingerVertSwipeGesture -int 2
+done
+
 for d in com.apple.AppleMultitouchTrackpad com.apple.driver.AppleBluetoothMultitouch.trackpad; do
   step "Trackpad ($d): Tap to click = ON"
   defaults write "$d" Clicking -bool true
@@ -216,6 +245,20 @@ done
 step "Trackpad: Tap to click (global + current host)"
 defaults write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
 defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
+
+###############################################################################
+section "Magic Mouse"
+###############################################################################
+for d in com.apple.AppleMultitouchMouse com.apple.driver.AppleBluetoothMultitouch.mouse; do
+  step "Mouse ($d): Secondary click = Click Right Side"
+  defaults write "$d" MouseButtonMode -string TwoButton
+  step "Mouse ($d): Smart zoom = ON"
+  defaults write "$d" MouseOneFingerDoubleTapGesture -int 1
+  step "Mouse ($d): Swipe between pages (one finger) + full-screen apps (two fingers)"
+  defaults write "$d" MouseTwoFingerHorizSwipeGesture -int 2
+  step "Mouse ($d): Mission Control = double-tap with two fingers"
+  defaults write "$d" MouseTwoFingerDoubleTapGesture -int 3
+done
 
 ###############################################################################
 section "Terminal"

@@ -42,13 +42,14 @@ In case you need to run one Apple Script, run:
 
 Run automatically by `initialSetup.sh` after the Apple Scripts. Run manually with `./macOS/defaultsSetup.sh`.
 
-* Desktop : Sort By Date Created
-* Finder : Show Path Bar, Status Bar, create ~/Applications, item info, icon preview, Library folder, icon view by default, all filename extensions, folders on top, search current folder, hard disks & servers on Desktop, new windows show HOME
+* Desktop : Sort By Date Modified
+* Finder : Group By Name, Sort By Name, Show Path Bar, Status Bar, create ~/Applications, item info, icon preview, Library folder, icon view by default, all filename extensions, folders on top, search current folder, hard disks & servers on Desktop, new windows show HOME
 * Desktop & Dock : Dock position/auto-hide/recents, Spaces order, group windows, click wallpaper, ask to keep changes
-* Control Center : Sound and Battery percentage in menu bar
+* Control Center : Sound, Battery percentage and Fast User Switching in menu bar
 * Energy / Lock Screen : prevent sleep on power adapter, display sleep timings (sudo pmset)
-* Keyboard : text input corrections off, Notification Center and Input Sources shortcuts, App Shortcuts (Zoom, Return to Default Size, Safari, Stickies, Notes)
-* Trackpad : tap to click, dragging without drag lock
+* Magic Mouse : secondary click, smart zoom, swipe gestures, Mission Control
+* Keyboard : navigation, window tiling shortcuts, text input corrections off, Notification Center and Input Sources shortcuts, App Shortcuts (Zoom, Return to Default Size, Safari, Stickies, Notes, Photos)
+* Trackpad : tap to click, dragging without drag lock, App Exposé (three-finger swipe down)
 * Terminal : import ProCustom profile (font, close if shell exited cleanly) and set it as default
 * Safari : Favorites/Status bar, restore session, downloads, full URL, developer menu, UTF-8
 
@@ -61,10 +62,6 @@ Run automatically by `initialSetup.sh` after the Apple Scripts. Run manually wit
 
 ### Finder
 * Add NAS to Connect to Server (CMD + K)
-* Show View Options
-  * Group By : Name
-  * Sort By : Name
-  * Click > Use as Defaults
 * Settings...
   * Sidebar
     * Recents : FALSE
@@ -80,8 +77,6 @@ Run automatically by `initialSetup.sh` after the Apple Scripts. Run manually wit
 * Control Center
   * Battery
 	* Show Energy Mode : Always
-  * Fast User Switching
-    * Show in Menu Bar : Account Name
   * Recent documents, applications, and servers : 30
 
 ### Settings-DesktopAndDock
@@ -99,35 +94,12 @@ Run automatically by `initialSetup.sh` after the Apple Scripts. Run manually wit
   * ~~Automatically switch to a document's input source : TRUE~~
   * Click on + and add Czech – QWERTY input source ...
 
-### Settings-Keyboard-Shortcuts
-* Keyboard > Keyboard Shortcuts...
-  * App Shortcuts
-    * All Applications (Terminal mainly)
-	  * Window Top Left : Option + Control + 1
-	  * Window Top Right : Option + Control + 2
-	  * Window Bottom Left : Option + Control + 3
-	  * Window Bottom Right : Option + Control + 4
-	* Photos
-	  * Move 1 Photo to Shared Library : Command + S
-
 ### Settings-LockScreen
 * Lock Screen
   * Require password after screen saver begins or display is turned off : After 5 seconds
 
-### Settings-Mouse-Apple-Magic-Mouse
-* Mouse (Apple Mouse only)
-  * Secondary click : Right Click
-  * Smart zoom : TRUE
-  * Swipe between pages : Scroll Left or Right with One Finger
-  * Swipe between full-screen applications : TRUE
-  * Mission Control : TRUE
-
 ### Settings-TouchIDAndPassword
 * Touch ID & Password > Enable unlock with Apple Watch (in case Watch word is found in name) : TRUE
-
-### Settings-Trackpad
-* Trackpad
-  * More Gestures > App Exposé : Swipe Down with Three Fingers
 
 ## afterRebootSetup
 
@@ -140,16 +112,9 @@ Run automatically by `initialSetup.sh` after the Apple Scripts. Run manually wit
   * General
 	* Remove history items : Manually
 
-### X-Run-Last
-* Open Application (for initial confirmation / sync)
-  * Messages
-  * Music
-  * Calendar
-  * Notes
-  * Reminders
-  * Photos
-
 # List of Settings - using Terminal
+
+* afterRebootSetup.sh opens Messages, Music, Calendar, Notes, Reminders and Photos for first sync
 
 * Finder - Allowing text selection in Quick Look/Preview in Finder by default
 * Finder - Expand the following File Info panes: General, Metadata, Open with, and Sharing & Permissions

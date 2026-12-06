@@ -79,7 +79,6 @@ tell application "System Events"
 		
 		delay 1
 		
-		set foundUserSwitching to false
 		repeat with element in UI elements of scroll area 1 of group 1 of group 2 of splitter group 1 of group 1 of window 1
 			if class of element is group then
 				repeat with gElement in UI element of element
@@ -100,31 +99,6 @@ tell application "System Events"
 							keystroke "Always"
 							delay 0.6
 							key code 36 ### keycode Enter
-							delay 0.6
-						end if
-					end if
-					
-					if name of p = "Fast User Switching" and class of gElement is static text then
-						# log "FUS Found"
-						set foundUserSwitching to true
-						tell scroll bar 1 of scroll area 1 of group 1 of group 2 of splitter group 1 of group 1 of window 1
-							set value to 0.8
-						end tell
-						delay 0.5
-					end if
-					
-					if foundUserSwitching then
-						# log "FUS Detected"
-						# log p
-						# log "----------------------------"
-						if class of gElement is pop up button then
-							click gElement
-							delay 0.6
-							keystroke "Account Na"
-							delay 0.6
-							key code 36 ### keycode Enter
-							### set it only once
-							set foundUserSwitching to false
 							delay 0.6
 						end if
 					end if

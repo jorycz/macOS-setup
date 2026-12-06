@@ -17,6 +17,13 @@ then
 
   if ! ./macOS/guiSetup.sh ./macOS/afterRebootSetup ; then show_error ; fi
 
+  echo "Opening applications that need first setup & sync ..."
+  for app in Messages Music Calendar Notes Reminders Photos
+  do
+    open -a "${app}"
+    sleep 3
+  done
+
 else
   
   echo "*********************************************************"
