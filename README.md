@@ -52,6 +52,13 @@ Run automatically by `initialSetup.sh` after the Apple Scripts. Run manually wit
 * Trackpad : tap to click, dragging without drag lock, App Exposé (three-finger swipe down)
 * Terminal : import ProCustom profile (font, close if shell exited cleanly) and set it as default
 * Safari : Remove history items manually, Favorites/Status bar, restore session, downloads, full URL, developer menu, UTF-8
+* Finder : Quick Look text selection, expanded File Info panes
+* Dock : Launchpad grid 9 x 7
+* TextEdit : plain text mode, UTF-8, Verdana 14 (plain and rich text)
+* Global : expanded Save dialogs, no .DS_Store on network/USB volumes
+* Private repository (`../macOS-private/privateInitialSetup.sh`) is run at the end if found
+
+`afterRebootSetup.sh` opens Messages, Music, Calendar, Notes, Reminders and Photos for first sync.
 
 # List of Settings - using Apple Script
 
@@ -99,19 +106,3 @@ Run automatically by `initialSetup.sh` after the Apple Scripts. Run manually wit
 
 ### Notes
 * Sort notes by : Title
-
-# List of Settings - using Terminal
-
-* afterRebootSetup.sh opens Messages, Music, Calendar, Notes, Reminders and Photos for first sync
-
-* Finder - Allowing text selection in Quick Look/Preview in Finder by default
-* Finder - Expand the following File Info panes: General, Metadata, Open with, and Sharing & Permissions
-* Dock - Launchpad - show more apps in grid
-* TextEdit - Use plain text mode for new TextEdit documents
-* TextEdit - Open and save files as UTF-8 in TextEdit
-* TextEdit - Set default plain text font and size
-  * Verdana, size 14
-* TextEdit - Set default rich text font and size
-  * Verdana, size 14
-* Global - Expand Save dialogs
-* Global - Do NOT create .DS_Store files on Network or USB volumes

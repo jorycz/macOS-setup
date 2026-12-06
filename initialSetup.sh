@@ -43,8 +43,6 @@ then
   if ! ./macOS/guiSetup.sh ./macOS/initialSetup ; then show_error ; fi
   echo "Applying settings using defaults ..."
   ./macOS/defaultsSetup.sh
-  sleep 1
-  if ! ./macOS/terminalSetup.sh go ; then show_error ; fi
 
 else
   

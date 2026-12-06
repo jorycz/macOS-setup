@@ -316,9 +316,68 @@ else
 fi
 
 ###############################################################################
+section "Finder and Dock - non-GUI settings"
+###############################################################################
+step "Finder: Allow text selection in Quick Look/Preview"
+defaults write com.apple.finder QLEnableTextSelection -bool true
+step "Finder: Expand File Info panes General, Metadata, Open with, Sharing & Permissions"
+defaults write com.apple.finder FXInfoPanesExpanded -dict-add "General" -bool true
+defaults write com.apple.finder FXInfoPanesExpanded -dict-add "MetaData" -bool true
+defaults write com.apple.finder FXInfoPanesExpanded -dict-add "OpenWith" -bool true
+defaults write com.apple.finder FXInfoPanesExpanded -dict-add "Privileges" -bool true
+step "Dock: Launchpad - more space in grid (9 x 7)"
+# Reset Launchpad: defaults write com.apple.dock ResetLaunchPad -bool true ; killall Dock
+defaults write com.apple.dock springboard-columns -int 9
+defaults write com.apple.dock springboard-rows -int 7
+
+###############################################################################
+section "Applications"
+###############################################################################
+step "TextEdit: Plain text mode for new documents"
+defaults write com.apple.TextEdit RichText -int 0
+step "TextEdit: Open and save files as UTF-8"
+defaults write com.apple.TextEdit PlainTextEncoding -int 4
+defaults write com.apple.TextEdit PlainTextEncodingForWrite -int 4
+step "TextEdit: Default plain text font and size = Verdana 14"
+defaults write com.apple.TextEdit NSFixedPitchFont -string "Verdana"
+defaults write com.apple.TextEdit NSFixedPitchFontSize -int 14
+step "TextEdit: Default rich text font and size = Verdana 14"
+defaults write com.apple.TextEdit NSFont -string "Verdana"
+defaults write com.apple.TextEdit NSFontSize -int 14
+
+###############################################################################
+section "Global"
+###############################################################################
+# afterRebootSetup.sh uses NSNavPanelExpandedStateForSaveMode to detect that this script has run.
+step "Global: Expand Save dialogs"
+defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode -bool true
+defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode2 -bool true
+step "Global: Do NOT create .DS_Store files on Network or USB volumes"
+defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
+defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true
+
+###############################################################################
 section "Apply"
 ###############################################################################
 step "Restarting cfprefsd, Finder, Dock and SystemUIServer to apply changes"
 killall cfprefsd Finder Dock SystemUIServer 2>/dev/null
 echo "Done. Relaunch Safari/Terminal/Notes; log out for keyboard-shortcut changes."
 
+###############################################################################
+section "Private settings"
+###############################################################################
+if [ -d "../macOS-private/" ]
+then
+  echo "---- PRIVATE REPOSITORY FOUND ----"
+  (cd "../macOS-private/" && ./privateInitialSetup.sh)
+fi
+
+sync
+sleep 3
+
+echo
+echo "##############################################"
+echo
+echo " !!! QUIT this Terminal app & Reboot NOW !!!"
+echo
+echo "##############################################"
