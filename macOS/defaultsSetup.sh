@@ -172,6 +172,15 @@ step "App Shortcut (all apps): Window Bottom Right = Option+Control+4"
 defaults write NSGlobalDomain NSUserKeyEquivalents -dict-add "Bottom Right" '^~4'
 
 ###############################################################################
+section "Keyboard > Input Sources"
+###############################################################################
+step "Input Sources: Czech - QWERTY, Character Palette, U.S. (takes effect after logout)"
+defaults write com.apple.HIToolbox AppleEnabledInputSources -array \
+  '<dict><key>InputSourceKind</key><string>Keyboard Layout</string><key>KeyboardLayout ID</key><integer>30778</integer><key>KeyboardLayout Name</key><string>Czech-QWERTY</string></dict>' \
+  '<dict><key>Bundle ID</key><string>com.apple.CharacterPaletteIM</string><key>InputSourceKind</key><string>Non Keyboard Input Method</string></dict>' \
+  '<dict><key>InputSourceKind</key><string>Keyboard Layout</string><key>KeyboardLayout ID</key><integer>0</integer><key>KeyboardLayout Name</key><string>U.S.</string></dict>'
+
+###############################################################################
 section "Keyboard Shortcuts > Restore Defaults (Mission Control, Input Sources, ...)"
 ###############################################################################
 step "Keyboard Shortcuts: Restore Defaults"

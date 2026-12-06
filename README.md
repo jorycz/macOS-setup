@@ -50,6 +50,7 @@ Run automatically by `initialSetup.sh` after the Apple Scripts. Run manually wit
 * Magic Mouse : secondary click, smart zoom, swipe gestures, Mission Control
 * Keyboard : navigation, window tiling shortcuts, text input corrections off, Notification Center and Input Sources shortcuts, App Shortcuts (Zoom, Return to Default Size, Safari, Stickies, Notes, Photos)
 * Trackpad : tap to click, dragging without drag lock, App Exposé (three-finger swipe down)
+* Input Sources : Czech – QWERTY, Character Palette, U.S. (com.apple.HIToolbox)
 * Mission Control : 4 Spaces (macOS/addSpaces.js - JXA, clicks the "+" button with mouse events; adjust PLUS_X/PLUS_Y in the script if it misses)
 * Terminal : import ProCustom profile (font, close if shell exited cleanly) and set it as default
 * Safari : Remove history items manually, Favorites/Status bar, restore session, downloads, full URL, developer menu, UTF-8
@@ -87,11 +88,6 @@ Run automatically by `initialSetup.sh` after the Apple Scripts. Run manually wit
 * Keyboard
   * Dictation : TRUE
   * Dictation > Languages : Add Czechia
-
-### Settings-Keyboard-InputSources
-* Keyboard
-  * ~~Automatically switch to a document's input source : TRUE~~
-  * Click on + and add Czech – QWERTY input source ...
 
 ### Settings-TouchIDAndPassword
 * Touch ID & Password > Enable unlock with Apple Watch (in case Watch word is found in name) : TRUE
