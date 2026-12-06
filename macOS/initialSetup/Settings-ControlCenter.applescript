@@ -87,34 +87,11 @@ tell application "System Events"
 					#log p
 					#log "***************************"
 					
-					if class of gElement is pop up button and name of p = "Sound" then
-						click gElement
-						delay 0.6
-						keystroke "Always show"
-						delay 0.6
-						key code 36 ### keycode Enter
-						delay 0.6
-					end if
-					
 					if class of gElement is static text and name of p = "Battery" then
 						set battery_found to true
 					end if
 					
 					if battery_found then
-						if class of gElement is checkbox and name of p = "Show Percentage" then
-							tell scroll bar 1 of scroll area 1 of group 1 of group 2 of splitter group 1 of group 1 of window 1
-								set value to 0.5
-							end tell
-							delay 0.5
-							
-							tell gElement
-								if not (its value as boolean) then
-									click gElement
-									delay 1
-								end if
-							end tell
-						end if
-						
 						if class of gElement is pop up button and name of p = "Show Energy Mode" then
 							set battery_found to false
 							delay 0.5

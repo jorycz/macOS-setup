@@ -80,8 +80,6 @@ tell application "System Events"
 		
 		delay 2
 		
-		set s to scroll area 1 of group 1 of group 2 of splitter group 1 of group 1 of window 1
-		
 		repeat with element in UI elements of scroll area 1 of group 1 of group 2 of splitter group 1 of group 1 of window 1
 			
 			if class of element is button then
@@ -89,102 +87,6 @@ tell application "System Events"
 					set shortcutsFound to true
 					set shortcutsButton to element
 				end if
-			end if
-			
-			if class of element is group then
-				#if value of element = "ABC" then
-				repeat with gElement in UI element of element
-					set props to get properties of gElement
-					#log props
-					#log "---------------------"
-					
-					### DOCK
-					
-					if class of gElement is pop up button and name of props = "Position on screen" then
-						click gElement
-						delay 0.5
-						keystroke "Right"
-						delay 0.5
-						key code 36 ### keycode Enter
-						delay 0.5
-					end if
-					
-					if class of gElement is checkbox and name of props = "Automatically hide and show the Dock" then
-						tell gElement
-							if not (its value as boolean) then
-								click gElement
-								delay 0.5
-							end if
-						end tell
-					end if
-					
-					if class of gElement is checkbox and name of props = "Show suggested and recent apps in Dock" then
-						tell gElement
-							if (its value as boolean) then
-								click gElement
-								delay 0.5
-							end if
-						end tell
-					end if
-					
-					### Desktop & Stage Manager
-					
-					if class of gElement is pop up button and name of props = "Click wallpaper to reveal desktop" then
-						click gElement
-						delay 0.5
-						keystroke "Only"
-						delay 0.5
-						key code 36 ### keycode Enter
-						delay 0.5
-					end if
-					
-					### Windows
-					
-					if class of gElement is checkbox and name of props = "Ask to keep changes when closing documents" then
-						### Scroll down
-						tell s
-							set value of scroll bar 1 of s to 0.97
-							delay 0.5
-						end tell
-						
-						tell gElement
-							if not (its value as boolean) then
-								click gElement
-								delay 0.5
-							end if
-						end tell
-					end if
-					
-					#if class of gElement is checkbox and name of props = "Close windows when quitting an application" then
-					#	tell gElement
-					#		if not (its value as boolean) then
-					#			click gElement
-					#			delay 0.5
-					#		end if
-					#	end tell
-					#end if
-					
-					### Mission Control
-					
-					if class of gElement is checkbox and name of props = "Automatically rearrange Spaces based on most recent use" then
-						tell gElement
-							if (its value as boolean) then
-								click gElement
-								delay 0.5
-							end if
-						end tell
-					end if
-					
-					if class of gElement is checkbox and name of props = "Group windows by application" then
-						tell gElement
-							if not (its value as boolean) then
-								click gElement
-								delay 0.5
-							end if
-						end tell
-					end if
-					
-				end repeat
 			end if
 		end repeat
 		

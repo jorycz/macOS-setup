@@ -1,0 +1,273 @@
+#!/usr/bin/env bash
+# Converted from GUI/AppleScript steps to defaults / PlistBuddy / pmset.
+# Target: macOS 15 Sequoia.
+# Run as your normal user; sudo is only asked for pmset.
+set -u
+
+PB=/usr/libexec/PlistBuddy
+FINDER_PLIST="$HOME/Library/Preferences/com.apple.finder.plist"
+
+# step "<description>" - printed before every setting that is changed
+step() { echo "  -> $*"; }
+section() { echo; echo "== $* =="; }
+
+# pb_set <key path> <type> <value>   (creates the key if it does not exist)
+pb_set() {
+  $PB -c "Set :$1 $3" "$FINDER_PLIST" 2>/dev/null \
+    || $PB -c "Add :$1 $2 $3" "$FINDER_PLIST"
+}
+
+###############################################################################
+section "Desktop"
+###############################################################################
+for p in DesktopViewSettings DesktopViewSettings:IconViewSettings \
+         StandardViewSettings StandardViewSettings:IconViewSettings; do
+  $PB -c "Add :$p dict" "$FINDER_PLIST" 2>/dev/null
+done
+
+step "Desktop: Sort By = Date Created"
+pb_set DesktopViewSettings:IconViewSettings:arrangeBy string dateCreated
+
+###############################################################################
+section "Finder"
+###############################################################################
+step "Finder: View > Show Path Bar"
+defaults write com.apple.finder ShowPathbar   -bool true
+step "Finder: View > Show Status Bar"
+defaults write com.apple.finder ShowStatusBar -bool true
+
+step "Home: create ~/Applications folder if missing"
+mkdir -p "$HOME/Applications"
+
+step "Finder View Options: Show item info"
+pb_set StandardViewSettings:IconViewSettings:showItemInfo    bool true
+step "Finder View Options: Show icon preview"
+pb_set StandardViewSettings:IconViewSettings:showIconPreview bool true
+step "Finder View Options: Show Library folder"
+chflags nohidden "$HOME/Library"
+step "Finder View Options: Always open in icon view"
+defaults write com.apple.finder FXPreferredViewStyle -string "icnv"
+
+step "Finder Settings > Advanced: Show all filename extensions"
+defaults write NSGlobalDomain   AppleShowAllExtensions -bool true
+step "Finder Settings > Advanced: Keep folders on top in windows when sorting by name"
+defaults write com.apple.finder _FXSortFoldersFirst          -bool true
+step "Finder Settings > Advanced: Keep folders on top on Desktop"
+defaults write com.apple.finder _FXSortFoldersFirstOnDesktop -bool true
+step "Finder Settings > Advanced: When performing a search = Search the Current Folder"
+defaults write com.apple.finder FXDefaultSearchScope -string "SCcf"   # current folder
+
+step "Finder Settings > General: Show hard disks on the desktop"
+defaults write com.apple.finder ShowHardDrivesOnDesktop     -bool true
+step "Finder Settings > General: Show connected servers on the desktop"
+defaults write com.apple.finder ShowMountedServersOnDesktop -bool true
+step "Finder Settings > General: New Finder windows show Home folder"
+defaults write com.apple.finder NewWindowTarget     -string "PfHm"
+defaults write com.apple.finder NewWindowTargetPath -string "file://$HOME/"
+
+###############################################################################
+section "Desktop & Dock"
+###############################################################################
+step "Dock: Position on screen = Right"
+defaults write com.apple.dock orientation      -string right
+step "Dock: Automatically hide and show the Dock"
+defaults write com.apple.dock autohide         -bool true
+step "Dock: Do not show suggested and recent apps"
+defaults write com.apple.dock show-recents     -bool false
+step "Mission Control: Do not automatically rearrange Spaces based on most recent use"
+defaults write com.apple.dock mru-spaces       -bool false
+step "Mission Control: Group windows by application"
+defaults write com.apple.dock expose-group-apps -bool true
+step "Desktop: Click wallpaper to reveal desktop = Only in Stage Manager"
+defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false
+step "Global: Ask to keep changes when closing documents"
+defaults write NSGlobalDomain NSCloseAlwaysConfirmsChanges -bool true
+
+###############################################################################
+section "Control Center / menu bar"
+###############################################################################
+step "Menu bar: Sound = Always Show"
+defaults -currentHost write com.apple.controlcenter Sound -int 18
+step "Menu bar: Battery > Show Percentage"
+defaults -currentHost write com.apple.controlcenter BatteryShowPercentage -bool true
+
+###############################################################################
+section "Energy / Battery / Lock Screen timings (sudo)"
+###############################################################################
+step "Energy: Prevent automatic sleeping on power adapter when display is off"
+sudo pmset -c sleep 0
+if pmset -g batt | grep -q InternalBattery; then
+  step "Lock Screen: Turn display off on battery after 30 minutes"
+  sudo pmset -b displaysleep 30
+  step "Lock Screen: Turn display off on power adapter after 1 hour"
+  sudo pmset -c displaysleep 60
+else
+  step "Lock Screen: Turn display off when inactive after 2 hours (Mac without battery)"
+  sudo pmset -a displaysleep 120
+fi
+
+###############################################################################
+section "Keyboard > Text input"
+###############################################################################
+step "Keyboard: Correct spelling automatically = OFF"
+defaults write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled -bool false
+step "Keyboard: Capitalize words automatically = OFF"
+defaults write NSGlobalDomain NSAutomaticCapitalizationEnabled     -bool false
+step "Keyboard: Add period with double-space = OFF"
+defaults write NSGlobalDomain NSAutomaticPeriodSubstitutionEnabled -bool false
+step "Keyboard: Use smart quotes = OFF"
+defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled  -bool false
+step "Keyboard: Use smart dashes = OFF"
+defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled   -bool false
+
+###############################################################################
+section "Keyboard Shortcuts > App Shortcuts"
+# (@ cmd, ~ option, ^ control, $ shift)
+# Menu item titles must match exactly. Relaunch the apps afterwards.
+###############################################################################
+step "App Shortcuts: Restore Defaults (all applications)"
+defaults delete NSGlobalDomain NSUserKeyEquivalents 2>/dev/null
+step "App Shortcut (all apps): Zoom = Control+Option+Z"
+defaults write NSGlobalDomain NSUserKeyEquivalents -dict-add "Zoom" '^~z'
+step "App Shortcut (all apps): Return to Default Size = Control+Option+X"
+defaults write NSGlobalDomain NSUserKeyEquivalents -dict-add "Return to Default Size" '^~x'
+step "App Shortcut (Terminal): Return to Default Size = Control+Command+X"
+defaults write com.apple.Terminal NSUserKeyEquivalents -dict-add "Return to Default Size" '^@x'
+# Safari - below in Safari section
+step "App Shortcut (Stickies): Paste and Match Style = Command+V"
+defaults write com.apple.Stickies NSUserKeyEquivalents -dict-add "Paste and Match Style" '@v'
+step "App Shortcut (Notes): Paste and Match Style = Command+V"
+defaults write com.apple.Notes    NSUserKeyEquivalents -dict-add "Paste and Match Style" '@v'
+
+###############################################################################
+section "Keyboard Shortcuts > Restore Defaults (Mission Control, Input Sources, ...)"
+###############################################################################
+step "Keyboard Shortcuts: Restore Defaults"
+defaults delete com.apple.symbolichotkeys AppleSymbolicHotKeys 2>/dev/null
+
+###############################################################################
+section "Keyboard Shortcuts > Input Sources: Select the previous input source = OFF"
+###############################################################################
+step "Keyboard Shortcuts > Input Sources: Select the previous input source = OFF"
+defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 60 \
+  '<dict>
+     <key>enabled</key><false/>
+     <key>value</key>
+     <dict>
+       <key>parameters</key>
+       <array>
+         <integer>32</integer>
+         <integer>49</integer>
+         <integer>262144</integer>
+       </array>
+       <key>type</key><string>standard</string>
+     </dict>
+   </dict>'
+###############################################################################
+section "Keyboard Shortcuts > Input Sources: Select next source in Input menu = Shift+Command+A"
+###############################################################################
+step "Keyboard Shortcuts > Input Sources: Select next source in Input menu = Shift+Command+A"
+defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 61 \
+  '<dict>
+     <key>enabled</key><true/>
+     <key>value</key>
+     <dict>
+       <key>parameters</key>
+       <array>
+         <integer>97</integer>
+         <integer>0</integer>
+         <integer>1179648</integer>
+       </array>
+       <key>type</key><string>standard</string>
+     </dict>
+   </dict>'
+###############################################################################
+section "Keyboard Shortcuts > Mission Control: Show Notification Center = Control+Space"
+###############################################################################
+step "Keyboard Shortcuts > Mission Control: Show Notification Center = Control+Space"
+defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 163 \
+  '<dict>
+     <key>enabled</key><true/>
+     <key>value</key>
+     <dict>
+       <key>parameters</key>
+       <array>
+         <integer>32</integer>
+         <integer>49</integer>
+         <integer>262144</integer>
+       </array>
+       <key>type</key><string>standard</string>
+     </dict>
+   </dict>'
+
+/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+
+###############################################################################
+section "Trackpad"
+###############################################################################
+for d in com.apple.AppleMultitouchTrackpad com.apple.driver.AppleBluetoothMultitouch.trackpad; do
+  step "Trackpad ($d): Tap to click = ON"
+  defaults write "$d" Clicking -bool true
+  step "Trackpad ($d): Use trackpad for dragging = ON"
+  defaults write "$d" Dragging -bool true
+  step "Trackpad ($d): Drag lock = OFF (dragging without drag lock)"
+  defaults write "$d" DragLock -bool false
+done
+step "Trackpad: Tap to click (global + current host)"
+defaults write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
+defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
+
+###############################################################################
+section "Terminal"
+# Font (SF Mono Light 16) and "close if exited cleanly" are stored inside the
+# profile; export your configured Pro profile once as Pro.terminal and import it:
+#   open "$(dirname "$0")/Pro.terminal"
+###############################################################################
+proprofile=$(find . -name ProCustom.terminal)
+step "Terminal: Importing profile - ${proprofile}"
+open "${proprofile}"
+step "Terminal: New window with profile = ProCustom"
+defaults write com.apple.Terminal "Default Window Settings" -string "ProCustom"
+step "Terminal: Default profile = ProCustom"
+defaults write com.apple.Terminal "Startup Window Settings" -string "ProCustom"
+
+###############################################################################
+section "Safari (needs Full Disk Access for your terminal app; quit Safari first)"
+###############################################################################
+if ls "$HOME/Library/Containers/com.apple.Safari" >/dev/null 2>&1; then
+  ### Keyboard > Shortcuts > App Shortcuts
+  step "App Shortcut (Safari): Quit Safari = Control+Option+Q"
+  defaults write com.apple.Safari NSUserKeyEquivalents -dict-add "Quit Safari"    '^~q'
+  step "App Shortcut (Safari): Duplicate Tab = Control+Option+D"
+  defaults write com.apple.Safari NSUserKeyEquivalents -dict-add "Duplicate Tab"  '^~d'
+
+  step "Safari: View > Show Favorites Bar"
+  defaults write com.apple.Safari ShowFavoritesBar-v2 -bool true
+  step "Safari: View > Show Status Bar"
+  defaults write com.apple.Safari ShowOverlayStatusBar -bool true
+  step "Safari Settings > General: Safari opens with all windows from last session"
+  defaults write com.apple.Safari AlwaysRestoreSessionAtLaunch -bool true
+  step "Safari Settings > General: Open \"safe\" files after downloading = OFF"
+  defaults write com.apple.Safari AutoOpenSafeDownloads -bool false
+  step "Safari Settings > General: Remove download list items = Manually"
+  defaults write com.apple.Safari DownloadsClearingPolicy -int 0
+  step "Safari Settings > Advanced: Show full website address"
+  defaults write com.apple.Safari ShowFullURLInSmartSearchField -bool true
+  step "Safari Settings > Advanced: Show features for web developers (Develop menu)"
+  defaults write com.apple.Safari IncludeDevelopMenu -bool true
+  defaults write com.apple.Safari WebKitDeveloperExtrasEnabledPreferenceKey -bool true
+  defaults write com.apple.Safari com.apple.Safari.ContentPageGroupIdentifier.WebKit2DeveloperExtrasEnabled -bool true
+  step "Safari Settings > Advanced: Default encoding = Unicode (UTF-8)"
+  defaults write com.apple.Safari WebKitDefaultTextEncodingName -string "utf-8"
+  defaults write com.apple.Safari com.apple.Safari.ContentPageGroupIdentifier.WebKit2DefaultTextEncodingName -string "utf-8"
+else
+  echo "ERROR : Skipping Safari: grant Full Disk Access to your terminal and rerun." >&2
+fi
+
+###############################################################################
+section "Apply"
+###############################################################################
+step "Restarting cfprefsd, Finder, Dock and SystemUIServer to apply changes"
+killall cfprefsd Finder Dock SystemUIServer 2>/dev/null
+echo "Done. Relaunch Safari/Terminal/Notes; log out for keyboard-shortcut changes."
+

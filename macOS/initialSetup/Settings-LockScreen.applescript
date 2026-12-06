@@ -92,31 +92,6 @@ tell application "System Events"
 					key code 36 ### keycode Enter
 					delay 0.5
 				end if
-				-- Mac with battery
-				if name of props = "Turn display off on battery when inactive" and role of props = "AXPopUpButton" then
-					click x
-					delay 0.5
-					keystroke "For 30 minutes"
-					key code 36
-					delay 0.5
-				end if
-				-- Mac with battery
-				if name of props = "Turn display off on power adapter when inactive" and role of props = "AXPopUpButton" then
-					click x
-					delay 0.5
-					keystroke "For 1 hour"
-					key code 36
-					delay 0.5
-				end if
-				-- Mac without battery
-				if name of props = "Turn display off when inactive" and role of props = "AXPopUpButton" then
-					click x
-					delay 0.5
-					keystroke "For 2 hours"
-					key code 36
-					delay 0.5
-				end if
-				
 				### Check if any settings caused Touch ID or Password dialog to appear.
 				### If it's Touch ID, try to click on Use Pasword... button.
 				### Finally, try to enter string from pasteboard or wait.

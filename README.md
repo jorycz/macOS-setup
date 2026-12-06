@@ -38,26 +38,30 @@ In case you need to run one Apple Script, run:
 * Computer Name
 * Enable Firewall
 
+# List of Settings - using defaults / PlistBuddy / pmset (macOS/defaultsSetup.sh)
+
+Run automatically by `initialSetup.sh` after the Apple Scripts. Run manually with `./macOS/defaultsSetup.sh`.
+
+* Desktop : Sort By Date Created
+* Finder : Show Path Bar, Status Bar, create ~/Applications, item info, icon preview, Library folder, icon view by default, all filename extensions, folders on top, search current folder, hard disks & servers on Desktop, new windows show HOME
+* Desktop & Dock : Dock position/auto-hide/recents, Spaces order, group windows, click wallpaper, ask to keep changes
+* Control Center : Sound and Battery percentage in menu bar
+* Energy / Lock Screen : prevent sleep on power adapter, display sleep timings (sudo pmset)
+* Keyboard : text input corrections off, Notification Center and Input Sources shortcuts, App Shortcuts (Zoom, Return to Default Size, Safari, Stickies, Notes)
+* Trackpad : tap to click, dragging without drag lock
+* Terminal : import ProCustom profile (font, close if shell exited cleanly) and set it as default
+* Safari : Favorites/Status bar, restore session, downloads, full URL, developer menu, UTF-8
+
 # List of Settings - using Apple Script
 
 ## initialSetup
-
-### Desktop
-* Sort By: Date Created
 
 ### Dock-MissionControl
 * Add 3 Spaces if less than 3 Spaces detected
 
 ### Finder
 * Add NAS to Connect to Server (CMD + K)
-* View > Show Path Bar
-* View > Show Status Bar
-* Create Applications folder in home if not exists
 * Show View Options
-  * Show item info : TRUE
-  * Show icon preview : TRUE
-  * Show Library Folder : TRUE
-  * Always open in icon view : TRUE
   * Group By : Name
   * Sort By : Name
   * Click > Use as Defaults
@@ -65,17 +69,6 @@ In case you need to run one Apple Script, run:
   * Sidebar
     * Recents : FALSE
 	* HOME FOLDER : TRUE
-  * Advanced
-    * Show all filename extensions : TRUE
-	* Keep folders on top :
-	  * In windows when sorting by name : TRUE
-	  * On Desktop : TRUE
-	* When performing a search: Search the Current Folder
-  * General
-    * Show these items on the desktop
-      * Hard disks : TRUE
-	  * Connected servers : TRUE
-	* New Finder windows show : HOME FOLDER
 
 ### Settings-AppleAccount
 * Apple Account > iCloud > Drive > Desktop & Documents Folders : TRUE
@@ -85,9 +78,7 @@ In case you need to run one Apple Script, run:
 
 ### Settings-ControlCenter
 * Control Center
-  * Sound : Always Show in Menu Bar
   * Battery
-    * Show Percentage : TRUE
 	* Show Energy Mode : Always
   * Fast User Switching
     * Show in Menu Bar : Account Name
@@ -95,21 +86,8 @@ In case you need to run one Apple Script, run:
 
 ### Settings-DesktopAndDock
 * Desktop & Dock
-  * Position on screen: Right
-  * Automatically hide and show the Dock : TRUE
-  * Show suggested and recent apps in Dock : FALSE
-  * Click wallpaper to reveal desktop : Only in Stage Manager
-  * Ask to keep changes when closing documents : TRUE
-  * Automatically rearrange Spaces based on most recent use : FALSE
-  * Group windows by application : TRUE
 * Shortcuts...
   * Set Mouse Button 3 to Application Windows (App Expose)
-
-### Settings-Energy_Battery
-* Energy (Mac without battery)
-  * Prevent automatic sleeping when the display if off : TRUE
-* Battery (Mac with battery)
-  * Options > Prevent automatic sleeping on power adapter when the display is off : TRUE
 
 ### Settings-Keyboard-Dictation
 * Keyboard
@@ -119,47 +97,22 @@ In case you need to run one Apple Script, run:
 ### Settings-Keyboard-InputSources
 * Keyboard
   * ~~Automatically switch to a document's input source : TRUE~~
-  * Correct spelling automatically : FALSE
-  * Capitalize words automatically : FALSE
-  * Add period with double-space : FALSE
-  * Use smart quotes and dashes : FALSE
   * Click on + and add Czech – QWERTY input source ...
 
 ### Settings-Keyboard-Shortcuts
 * Keyboard > Keyboard Shortcuts...
-  * Mission Control
-    * Show Notification Center : Control + Space
-    * ~~Disable All shortcuts for switching to Spaces by numbers~~ probably bug
-    * ~~Set Control + 1 to move to left Space (Desktop)~~ probably bug
-    * ~~Set Control + 2 to move to right Space (Desktop)~~ probably bug
   * App Shortcuts
     * All Applications (Terminal mainly)
-      * Zoom : Control + Option + Z
-			* Return to Default Size : Control + Option + X
 	  * Window Top Left : Option + Control + 1
 	  * Window Top Right : Option + Control + 2
 	  * Window Bottom Left : Option + Control + 3
 	  * Window Bottom Right : Option + Control + 4
-	  * Return to Default Size : Control + Command + X (for Terminal in Utility)
-	* Safari
-	  * Quit : Control + Option + Q
-		* Duplicate Tab : Control + Option + D
-	* Stickies
-	  * Paste and Match Style : Command + V
-	* Notes
-	  * Paste and Match Style : Command + V
 	* Photos
 	  * Move 1 Photo to Shared Library : Command + S
-  * Input Sources
-    * Select the previous input source : FALSE
-	* Select next source in Input menu : Shift + Command + A
 
 ### Settings-LockScreen
 * Lock Screen
   * Require password after screen saver begins or display is turned off : After 5 seconds
-  * (Mac with battery) Turn display off on battery when inactive : For 30 minutes
-  * (Mac with battery) Turn display off on power adapter when inactive : For 1 hour
-  * (Mac without battery) Turn display off when inactive : For 2 hours
 
 ### Settings-Mouse-Apple-Magic-Mouse
 * Mouse (Apple Mouse only)
@@ -174,24 +127,7 @@ In case you need to run one Apple Script, run:
 
 ### Settings-Trackpad
 * Trackpad
-  * Point & Click > Tap to click : TRUE
   * More Gestures > App Exposé : Swipe Down with Three Fingers
-
-### Settings-Trackpad2-Dragging
-* Accessibility > Pointer Control > Trackpad Options...
-  * Use trackpad for dragging : TRUE
-  * Dragging style : Without Drag Lock
-
-### Terminal
-* Settings...
-  * General
-    * New window with profile : Pro
-  * Profiles
-    * Pro (select as default)
-  * Profiles > Shell > When the shell exits : Close if the shell exited cleanly
-  * ~~Profiles > Advanced > Set locale environment variables on startup : FALSE~~
-* font name : SF Mono Light
-* font size : 16
 
 ## afterRebootSetup
 
@@ -199,19 +135,10 @@ In case you need to run one Apple Script, run:
 * Sort notes by : Title
 
 ### Safari
-* View > Show Favorites Bar
-* View > Show Status Bar
 * View > Show Sidebar
 * Settings...
   * General
-    * Safari opens with : All windows from last session
 	* Remove history items : Manually
-	* Remove download list items : Manually
-	* Open “safe” files after downloading : FALSE
-  * Advanced
-    * Show full website address : TRUE
-	* Default encoding : Unicode (UTF-8)
-	* Show features for web developers : TRUE
 
 ### X-Run-Last
 * Open Application (for initial confirmation / sync)

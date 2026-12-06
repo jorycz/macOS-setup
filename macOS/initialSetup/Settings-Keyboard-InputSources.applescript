@@ -110,46 +110,6 @@ tell application "System Events"
 #			end if
 #		end repeat
 		
-		repeat with x in UI element of group 2 of scroll area 1 of group 2 of splitter group 1 of group 1 of sheet 1 of window "Keyboard"
-			set props to get properties of x
-			if name of props = "Correct spelling automatically" and role of props = "AXCheckBox" then
-				tell x
-					if (its value as boolean) then
-						click x
-						delay 0.5
-					end if
-				end tell
-			end if
-			if name of props = "Capitalize words automatically" and role of props = "AXCheckBox" then
-				tell x
-					if (its value as boolean) then
-						click x
-						delay 0.5
-					end if
-				end tell
-			end if
-			if name of props = "Add period with double-space" and role of props = "AXCheckBox" then
-				tell x
-					if (its value as boolean) then
-						click x
-						delay 0.5
-					end if
-				end tell
-			end if
-		end repeat
-		
-		repeat with x in UI element of group 4 of scroll area 1 of group 2 of splitter group 1 of group 1 of sheet 1 of window "Keyboard"
-			set props to get properties of x
-			if name of props = "Use smart quotes and dashes" and role of props = "AXCheckBox" then
-				tell x
-					if (its value as boolean) then
-						click x
-						delay 0.5
-					end if
-				end tell
-			end if
-		end repeat
-		
 		delay 1
 		
 		set plusButton to button 1 of group 1 of splitter group 1 of group 1 of sheet 1 of window 1

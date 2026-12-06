@@ -103,19 +103,6 @@ tell application "System Events"
 		delay 0.5
 		click radio button 1 of tab_bar
 		
-		repeat with x in UI element of group 1 of scroll area 1 of group 1 of group 2 of splitter group 1 of group 1 of window 1
-			set p to get properties of x
-			# log p
-			if class of x is checkbox and name of p = "Tap to click" then
-				tell x
-					if not (its value as boolean) then
-						click x
-						delay 0.6
-					end if
-				end tell
-			end if
-		end repeat
-		
 		# delay .5
 		# click radio button 2 of tab_bar
 		
