@@ -93,10 +93,16 @@ section "Control Center / menu bar"
 ###############################################################################
 step "Menu bar: Sound = Always Show"
 defaults -currentHost write com.apple.controlcenter Sound -int 18
-step "Menu bar: Battery > Show Percentage"
-defaults -currentHost write com.apple.controlcenter BatteryShowPercentage -bool true
+if pmset -g batt | grep -q InternalBattery; then
+  step "Menu bar: Battery > Show Percentage (Mac with battery)"
+  defaults -currentHost write com.apple.controlcenter BatteryShowPercentage -int 1
+  step "Menu bar: Battery > Show Energy Mode = Always (Mac with battery)"
+  defaults -currentHost write com.apple.controlcenter BatteryShowEnergyMode -int 1
+fi
 step "Menu bar: Fast User Switching = Account Name"
 defaults write NSGlobalDomain userMenuExtraStyle -int 1
+step "Control Center: Recent documents, applications, and servers = 30"
+defaults write com.apple.controlcenter NumberOfRecents -int 30
 
 ###############################################################################
 section "Energy / Battery / Lock Screen timings (sudo)"

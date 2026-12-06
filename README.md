@@ -45,7 +45,7 @@ Run automatically by `initialSetup.sh` after the Apple Scripts. Run manually wit
 * Desktop : Sort By Date Modified
 * Finder : Group By Name, Sort By Name, Show Path Bar, Status Bar, create ~/Applications, item info, icon preview, Library folder, icon view by default, all filename extensions, folders on top, search current folder, hard disks & servers on Desktop, new windows show HOME
 * Desktop & Dock : Dock position/auto-hide/recents, Spaces order, group windows, click wallpaper, ask to keep changes
-* Control Center : Sound, Battery percentage and Fast User Switching in menu bar
+* Control Center : Sound, Battery percentage and Energy Mode (Mac with battery only), Fast User Switching in menu bar, recent items count = 30
 * Energy / Lock Screen : prevent sleep on power adapter, display sleep timings (sudo pmset)
 * Magic Mouse : secondary click, smart zoom, swipe gestures, Mission Control
 * Keyboard : navigation, window tiling shortcuts, text input corrections off, Notification Center and Input Sources shortcuts, App Shortcuts (Zoom, Return to Default Size, Safari, Stickies, Notes, Photos)
@@ -72,12 +72,6 @@ Run automatically by `initialSetup.sh` after the Apple Scripts. Run manually wit
 
 ### Settings-AppleIntelligenceAndSiri
 * Apple Intelligence & Siri > Custom shortcut to open AI or Siri (Globe + Space or S)
-
-### Settings-ControlCenter
-* Control Center
-  * Battery
-	* Show Energy Mode : Always
-  * Recent documents, applications, and servers : 30
 
 ### Settings-DesktopAndDock
 * Desktop & Dock
