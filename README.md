@@ -46,7 +46,7 @@ Run automatically by `initialSetup.sh` after the Apple Scripts. Run manually wit
 * Finder : Group By Name, Sort By Name, Show Path Bar, Status Bar, create ~/Applications, item info, icon preview, Library folder, icon view by default, all filename extensions, folders on top, search current folder, hard disks & servers on Desktop, new windows show HOME
 * Desktop & Dock : Dock position/auto-hide/recents, Spaces order, group windows, click wallpaper, ask to keep changes
 * Control Center : Sound, Battery percentage and Energy Mode (Mac with battery only), Fast User Switching in menu bar, recent items count = 30
-* Energy / Lock Screen : prevent sleep on power adapter, display sleep timings (sudo pmset)
+* Energy / Lock Screen : prevent sleep on power adapter, display sleep timings (sudo pmset), require password after 5 seconds (sysadminctl -screenLock)
 * Magic Mouse : secondary click, smart zoom, swipe gestures, Mission Control
 * Keyboard : navigation, window tiling shortcuts, text input corrections off, Notification Center and Input Sources shortcuts, App Shortcuts (Zoom, Return to Default Size, Safari, Stickies, Notes, Photos)
 * Trackpad : tap to click, dragging without drag lock, App Exposé (three-finger swipe down)
@@ -92,10 +92,6 @@ Run automatically by `initialSetup.sh` after the Apple Scripts. Run manually wit
 * Keyboard
   * ~~Automatically switch to a document's input source : TRUE~~
   * Click on + and add Czech – QWERTY input source ...
-
-### Settings-LockScreen
-* Lock Screen
-  * Require password after screen saver begins or display is turned off : After 5 seconds
 
 ### Settings-TouchIDAndPassword
 * Touch ID & Password > Enable unlock with Apple Watch (in case Watch word is found in name) : TRUE

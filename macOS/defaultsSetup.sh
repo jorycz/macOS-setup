@@ -119,6 +119,9 @@ else
   sudo pmset -a displaysleep 120
 fi
 
+step "Lock Screen: Require password 5 seconds after screen saver begins or display is turned off (asks for your password)"
+sysadminctl -screenLock 5 seconds -password - || echo "WARNING : Could not set screen lock delay." >&2
+
 ###############################################################################
 section "Keyboard > Text input"
 ###############################################################################
