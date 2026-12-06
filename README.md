@@ -51,7 +51,7 @@ Run automatically by `initialSetup.sh` after the Apple Scripts. Run manually wit
 * Keyboard : navigation, window tiling shortcuts, text input corrections off, Notification Center and Input Sources shortcuts, App Shortcuts (Zoom, Return to Default Size, Safari, Stickies, Notes, Photos)
 * Trackpad : tap to click, dragging without drag lock, App Exposé (three-finger swipe down)
 * Terminal : import ProCustom profile (font, close if shell exited cleanly) and set it as default
-* Safari : Favorites/Status bar, restore session, downloads, full URL, developer menu, UTF-8
+* Safari : Remove history items manually, Favorites/Status bar, restore session, downloads, full URL, developer menu, UTF-8
 
 # List of Settings - using Apple Script
 
@@ -99,12 +99,6 @@ Run automatically by `initialSetup.sh` after the Apple Scripts. Run manually wit
 
 ### Notes
 * Sort notes by : Title
-
-### Safari
-* View > Show Sidebar
-* Settings...
-  * General
-	* Remove history items : Manually
 
 # List of Settings - using Terminal
 

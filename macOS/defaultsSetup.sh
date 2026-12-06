@@ -298,6 +298,8 @@ if ls "$HOME/Library/Containers/com.apple.Safari" >/dev/null 2>&1; then
   defaults write com.apple.Safari AlwaysRestoreSessionAtLaunch -bool true
   step "Safari Settings > General: Open \"safe\" files after downloading = OFF"
   defaults write com.apple.Safari AutoOpenSafeDownloads -bool false
+  step "Safari Settings > General: Remove history items = Manually"
+  defaults write com.apple.Safari HistoryAgeInDaysLimit -int 365000
   step "Safari Settings > General: Remove download list items = Manually"
   defaults write com.apple.Safari DownloadsClearingPolicy -int 0
   step "Safari Settings > Advanced: Show full website address"
