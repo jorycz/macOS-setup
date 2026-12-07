@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Converted from GUI/AppleScript steps to defaults / PlistBuddy / pmset.
-# Target: macOS 15 Sequoia.
+# Target: macOS 27 Golden Gate.
 # Run as your normal user; sudo is only asked for pmset.
 set -u
 

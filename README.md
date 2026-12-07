@@ -12,10 +12,11 @@ xcode-select --install
 ```
 git clone https://github.com/jorycz/macOS-setup
 ```
-* run initialSetup.sh & reboot
+* run initialSetup.sh (without argument it only opens Language & Region to set Preferred Languages; set them, then run it again with `go`) & reboot
 ```
 cd macOS-setup
 ./initialSetup.sh
+./initialSetup.sh go
 sudo shutdown -r now
 ```
 * run afterRebootSetup.sh and let all apps sync
@@ -84,7 +85,7 @@ Allow your terminal app in System Settings > Privacy & Security > Automation and
   * Dictation > Languages : Add Czechia
 
 ### Settings-TouchIDAndPassword
-* Touch ID & Password > Enable unlock with Apple Watch (in case Watch word is found in name) : TRUE
+* Touch ID & Password > Enable unlock with Apple Watch (switch of the Apple Watch device) : TRUE
 
 ## afterRebootSetup
 
