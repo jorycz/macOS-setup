@@ -5,9 +5,9 @@
 
 ObjC.import('Cocoa');
 
-const PLUS_X = 40;  // "+" button: distance from the left edge of the screen
-const PLUS_Y = 80;  // "+" button: distance from the top edge of the screen
-const MAX_ATTEMPTS = 6;
+const PLUS_OFFSET_X = 40;  // "+" button: distance from the screen edge (left, or right as fallback)
+const PLUS_Y = 80;         // "+" button: distance from the top edge of the screen
+const MAX_ATTEMPTS = 8;
 
 const app = Application.currentApplication();
 app.includeStandardAdditions = true;
@@ -23,15 +23,18 @@ function run(argv) {
   app.doShellScript("open -a 'Mission Control'");
   sleep(1.5);
 
+  // The "+" button is on the left edge, but on some systems it is on the right edge: try left first, then right.
+  const screenWidth = $.NSScreen.mainScreen.frame.size.width;
+  const sides = [PLUS_OFFSET_X, screenWidth - PLUS_OFFSET_X];
+  let side = 0;
   let attempts = 0;
   while (spacesCount() < wanted && attempts < MAX_ATTEMPTS) {
     attempts++;
-    moveTo(PLUS_X, 0);       // top edge reveals the Spaces bar
-    sleep(1);
-    moveTo(PLUS_X, PLUS_Y);
-    sleep(0.3);
-    click(PLUS_X, PLUS_Y);
-    sleep(1.5);
+    const before = spacesCount();
+    clickPlus(sides[side]);
+    if (spacesCount() <= before) {
+      side = (side + 1) % sides.length;  // no new Space added - try the other side next
+    }
   }
 
   app.doShellScript("open -a 'Mission Control'");  // toggles Mission Control off
@@ -42,6 +45,15 @@ function run(argv) {
     $.exit(1);
   }
   console.log('---> ' + spacesCount() + ' Spaces available.');
+}
+
+function clickPlus(x) {
+  moveTo(x, 0);       // top edge reveals the Spaces bar
+  sleep(1);
+  moveTo(x, PLUS_Y);
+  sleep(0.3);
+  click(x, PLUS_Y);
+  sleep(1.5);
 }
 
 function spacesCount() {
