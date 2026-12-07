@@ -287,10 +287,18 @@ section "Terminal"
 proprofile=$(find . -name ProCustom.terminal)
 step "Terminal: Importing profile - ${proprofile}"
 open "${proprofile}"
-step "Terminal: New window with profile = ProCustom"
-defaults write com.apple.Terminal "Default Window Settings" -string "ProCustom"
-step "Terminal: Default profile = ProCustom"
-defaults write com.apple.Terminal "Startup Window Settings" -string "ProCustom"
+# Terminal rewrites "Default Window Settings" from memory when it quits, so the profile is set through the app itself.
+step "Terminal: New window with profile = ProCustom, Default and Startup profile = ProCustom"
+for _ in {1..20}; do
+  osascript -e 'tell application "Terminal" to get settings set "ProCustom"' >/dev/null 2>&1 && break
+  sleep 0.5
+done
+osascript <<'EOS' || echo "WARNING : Could not set Terminal default profile." >&2
+tell application "Terminal"
+  set default settings to settings set "ProCustom"
+  set startup settings to settings set "ProCustom"
+end tell
+EOS
 
 ###############################################################################
 section "Safari (needs Full Disk Access for your terminal app; quit Safari first)"
