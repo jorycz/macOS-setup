@@ -1,3 +1,8 @@
+# macOS version
+
+* macOS 27 Golden Gate (tag v27)
+* macOS 15 Sequoia (tag v15)
+
 # See it in action
 
 * On YouTube https://youtu.be/NtREW4gOSgs
@@ -28,10 +33,6 @@ In case you need to run one Apple Script, run:
 ```
 ./macOS/guiSetup.sh ./macOS/initialSetup/Finder.applescript
 ```
-
-# macOS version
-
-* macOS 27 Golden Gate
 
 # List of Global Settings - using Terminal
 
