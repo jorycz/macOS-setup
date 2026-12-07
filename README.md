@@ -66,7 +66,7 @@ Run automatically by `initialSetup.sh` after the Apple Scripts. Run manually wit
 
 ## initialSetup
 
-Scripts with the `-TOTEST` suffix (Settings-AppleIntelligenceAndSiri, Settings-TouchIDAndPassword) are not run by `guiSetup.sh` until they are tested and renamed back to `.applescript`. Allow your terminal app in System Settings > Privacy & Security > Automation and Device Control and Data Access.
+Scripts with the `-TOTEST` suffix (Settings-TouchIDAndPassword) are not run by `guiSetup.sh` until they are tested and renamed back to `.applescript`. Allow your terminal app in System Settings > Privacy & Security > Automation and Device Control and Data Access.
 
 ### Finder
 * Add NAS to Connect to Server (CMD + K)
@@ -77,9 +77,6 @@ Scripts with the `-TOTEST` suffix (Settings-AppleIntelligenceAndSiri, Settings-T
 
 ### Settings-AppleAccount
 * Apple Account > iCloud > Drive > Desktop & Documents Folders : TRUE
-
-### Settings-AppleIntelligenceAndSiri
-* Apple Intelligence & Siri > Custom shortcut to open AI or Siri (Globe + Space or S)
 
 ### Settings-Keyboard-Dictation
 * Keyboard
