@@ -30,7 +30,7 @@ In case you need to run one Apple Script, run:
 
 # macOS version
 
-* macOS 15 Sequoia
+* macOS 27 Golden Gate
 
 # List of Global Settings - using Terminal
 
@@ -66,6 +66,8 @@ Run automatically by `initialSetup.sh` after the Apple Scripts. Run manually wit
 
 ## initialSetup
 
+Scripts with the `-TOTEST` suffix (Settings-AppleAccount, Settings-AppleIntelligenceAndSiri, Settings-TouchIDAndPassword) are not run by `guiSetup.sh` until they are tested and renamed back to `.applescript`. Allow your terminal app in System Settings > Privacy & Security > Automation and Device Control and Data Access.
+
 ### Finder
 * Add NAS to Connect to Server (CMD + K)
 * Settings...
@@ -78,11 +80,6 @@ Run automatically by `initialSetup.sh` after the Apple Scripts. Run manually wit
 
 ### Settings-AppleIntelligenceAndSiri
 * Apple Intelligence & Siri > Custom shortcut to open AI or Siri (Globe + Space or S)
-
-### Settings-DesktopAndDock
-* Desktop & Dock
-* Shortcuts...
-  * Set Mouse Button 3 to Application Windows (App Expose)
 
 ### Settings-Keyboard-Dictation
 * Keyboard
