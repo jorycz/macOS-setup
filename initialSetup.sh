@@ -3,7 +3,10 @@
 show_error() {
   echo
   echo "Fix errors and RUN again."
-  echo "Allow rights in 'System Settings > Privacy & Security > Accessibility' ... ?"
+  echo "Allow Terminal in"
+  echo "    System Settings > Privacy & Security > Automation"
+  echo "    System Settings > Privacy & Security > Device Control and Data Access"
+  echo "and run this script again."
   echo
   exit 1
 }
@@ -36,11 +39,8 @@ then
   sudo /usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate on
   echo
 
-  echo "If you want to Apple Scripts automatically paste you password to password dialogs, store your password to clipboard now."
-  echo "HIT Enter to continue ..."
-  read
-  
   if ! ./macOS/guiSetup.sh ./macOS/initialSetup ; then show_error ; fi
+
   echo "Applying settings using defaults ..."
   ./macOS/defaultsSetup.sh
 

@@ -3,7 +3,10 @@
 show_error() {
   echo
   echo "Fix errors and RUN again."
-  echo "Allow rights in 'System Settings > Privacy & Security > Accessibility' ... ?"
+  echo "Allow Terminal in"
+  echo "    System Settings > Privacy & Security > Automation"
+  echo "    System Settings > Privacy & Security > Device Control and Data Access"
+  echo "and run this script again."
   echo
   exit 1
 }
@@ -32,7 +35,7 @@ else
   echo ""
   echo "        Reboot Mac"
   echo ""
-  echo "   Then run this script with go: $0 go"
+  echo "   Then run this script: $0"
   echo ""
   echo "*********************************************************"
 

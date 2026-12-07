@@ -371,7 +371,7 @@ defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true
 ###############################################################################
 section "Mission Control"
 ###############################################################################
-step "Mission Control: Add Spaces until there are 4 (needs Accessibility for the terminal app)"
+step "Mission Control: Add Spaces until there are 4 (needs Device Control and Data Access for the terminal app)"
 osascript -l JavaScript "$(dirname "$0")/addSpaces.js" 4 || echo "ERROR : Could not add Spaces, add them manually." >&2
 
 ###############################################################################

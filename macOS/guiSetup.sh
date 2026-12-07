@@ -6,7 +6,8 @@ showError() {
   echo "------------ !!! ERROR !!! ------------"
   echo " Apple Script run failed."
   echo " Allow Terminal in"
-  echo "     System Settings > Privacy & Security > Accessibility"
+  echo "     System Settings > Privacy & Security > Automation"
+  echo "     System Settings > Privacy & Security > Device Control and Data Access"
   echo " and run this script again."
   echo "------------ !!! ERROR !!! ------------"
   exit 1

@@ -1,7 +1,7 @@
 #!/usr/bin/osascript -l JavaScript
 // Adds Spaces (Desktops) until the wanted count is reached.
-// Mission Control UI is not exposed to Accessibility, so the "+" button is clicked with synthetic mouse events.
-// Needs Accessibility permission for the terminal app. Usage: osascript -l JavaScript macOS/addSpaces.js [count]
+// Mission Control UI is not exposed to UI scripting, so the "+" button is clicked with synthetic mouse events.
+// Needs the terminal app allowed in Privacy & Security > Device Control and Data Access. Usage: osascript -l JavaScript macOS/addSpaces.js [count]
 
 ObjC.import('Cocoa');
 
